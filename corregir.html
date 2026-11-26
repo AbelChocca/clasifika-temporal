@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corregir resultado | Clasifika</title>
+  <meta name="description" content="Indica el tipo correcto de residuo para mejorar la clasificación.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <link rel="icon" type="image/svg+xml" href="iconos/favicon.svg">
+  <script src="js/menu.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-pagina="corregir">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor barra">
+    <a class="marca" href="index.html"><img src="iconos/favicon.svg" alt="" width="36" height="36">Clasifika</a>
+    <button class="menu-hamburguesa" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navegacion">☰</button>
+    <nav id="navegacion" aria-label="Navegación principal">
+      <ul class="menu"><li><a href="index.html">Inicio</a></li><li><a href="escanear.html" aria-current="page">Escanear</a></li><li><a href="historial.html">Historial</a></li><li><a href="puntos.html">Puntos</a></li><li><a href="ayuda.html">Ayuda</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<section class="contenedor pagina">
+  <a class="volver" href="resultado.html">← Volver</a>
+  <div class="resultado" id="zona-corregir">
+    <div id="corregir-foto"></div>
+    <div>
+      <h1>¿Qué tipo de residuo es?</h1>
+      <p>Elige la categoría correcta. Tu corrección ayuda a mejorar Clasifika.</p>
+      <div class="opciones" id="opciones" role="radiogroup" aria-label="Tipo de residuo"></div>
+      <label class="campo" for="nombre-corr">Nombre del residuo (opcional)
+        <input type="text" id="nombre-corr" maxlength="40" placeholder="Ej.: Bolsa de arroz">
+      </label>
+      <label class="campo" for="comentario">Comentario (opcional)
+        <textarea id="comentario" rows="2" maxlength="140" placeholder="¿Qué salió mal con la identificación?"></textarea>
+      </label>
+      <div class="acciones">
+        <a class="boton boton-borde" href="resultado.html">Cancelar</a>
+        <button class="boton" id="btn-guardar-corr" type="button">Guardar corrección</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie"><div class="contenedor">
+  <p><a href="ayuda.html">Ayuda</a> · <a href="puntos.html">Puntos de reciclaje</a> · <a href="historial.html">Historial</a></p>
+  <p>Clasifika · Proyecto universitario UPC · 2026</p>
+</div></footer>
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+</body>
+</html>

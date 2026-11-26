@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayuda | Clasifika</title>
+  <meta name="description" content="Guía de clasificación, preguntas frecuentes y consejos para desechar mejor.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <link rel="icon" type="image/svg+xml" href="iconos/favicon.svg">
+  <script src="js/menu.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-pagina="ayuda">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor barra">
+    <a class="marca" href="index.html"><img src="iconos/favicon.svg" alt="" width="36" height="36">Clasifika</a>
+    <button class="menu-hamburguesa" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navegacion">☰</button>
+    <nav id="navegacion" aria-label="Navegación principal">
+      <ul class="menu"><li><a href="index.html">Inicio</a></li><li><a href="escanear.html">Escanear</a></li><li><a href="historial.html">Historial</a></li><li><a href="puntos.html">Puntos</a></li><li><a href="ayuda.html" aria-current="page">Ayuda</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<section class="contenedor pagina">
+  <h1>Ayuda</h1>
+  <p>Aprende a clasificar tus residuos y resuelve tus dudas.</p>
+
+  <h2 class="sub">Guía de clasificación</h2>
+  <div class="tarjetas cuatro" id="guia"></div>
+
+  <h2 class="sub">Preparar un residuo antes de desecharlo</h2>
+  <div class="tarjetas tres">
+    <article class="tarjeta"><span class="numero">1</span><h3>Límpialo</h3><p>Enjuaga envases para quitar restos de comida o líquidos.</p></article>
+    <article class="tarjeta"><span class="numero">2</span><h3>Sepáralo</h3><p>Retira tapas, etiquetas y materiales distintos cuando sea posible.</p></article>
+    <article class="tarjeta"><span class="numero">3</span><h3>Reduce su volumen</h3><p>Aplasta botellas y cajas para que ocupen menos espacio.</p></article>
+  </div>
+
+  <h2 class="sub">Preguntas frecuentes</h2>
+  <div class="faq">
+    <details><summary>¿Qué hago si Clasifika se equivoca?</summary><p>En la pantalla de resultado pulsa <strong>Corregir</strong> y elige la categoría correcta. Tu corrección se guarda en el historial.</p></details>
+    <details><summary>¿Qué es un residuo mixto?</summary><p>Es un objeto con varios materiales o con restos de comida, como una caja de pizza con grasa. Clasifika te indica cómo separarlo.</p></details>
+    <details><summary>¿Cómo se desechan las pilas y medicinas?</summary><p>Son residuos peligrosos: no van al tacho común. Llévalos a un punto de acopio autorizado; búscalo en <a href="puntos.html">Puntos de reciclaje</a>.</p></details>
+    <details><summary>¿Mis fotos se envían a algún servidor?</summary><p>En este prototipo, el historial y las miniaturas se guardan solo en tu navegador. Puedes borrarlos desde el Historial.</p></details>
+    <details><summary>¿Puedo escanear sin registrarme?</summary><p>Sí. Clasifika no pide registro: entras y escaneas en pocos clics.</p></details>
+  </div>
+
+  <div class="cta">
+    <h2>¿Aún tienes dudas?</h2>
+    <p>Prueba escanear el residuo y revisa los pasos recomendados.</p>
+    <a class="boton" href="escanear.html">Ir al escáner</a>
+  </div>
+</section>
+</main>
+
+<footer class="pie"><div class="contenedor">
+  <p><a href="ayuda.html">Ayuda</a> · <a href="puntos.html">Puntos de reciclaje</a> · <a href="historial.html">Historial</a></p>
+  <p>Clasifika · Proyecto universitario UPC · 2026</p>
+</div></footer>
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+</body>
+</html>

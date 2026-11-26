@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escanear residuo | Clasifika</title>
+  <meta name="description" content="Toma o sube una foto de tu residuo y Clasifika te dice en qué tacho va.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <link rel="icon" type="image/svg+xml" href="iconos/favicon.svg">
+  <script src="js/menu.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-pagina="escanear">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor barra">
+    <a class="marca" href="index.html"><img src="iconos/favicon.svg" alt="" width="36" height="36">Clasifika</a>
+    <button class="menu-hamburguesa" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navegacion">☰</button>
+    <nav id="navegacion" aria-label="Navegación principal">
+      <ul class="menu"><li><a href="index.html">Inicio</a></li><li><a href="escanear.html" aria-current="page">Escanear</a></li><li><a href="historial.html">Historial</a></li><li><a href="puntos.html">Puntos</a></li><li><a href="ayuda.html">Ayuda</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<section class="contenedor pagina">
+  <a class="volver" href="index.html">← Volver</a>
+
+  <div id="vista-captura" class="panel-central">
+    <h1>Escanear residuo</h1>
+    <p>Coloca el residuo dentro del recuadro. Funciona mejor con buena luz y fondo liso.</p>
+
+    <div class="dropzone" id="zona">
+      <div id="previa-vacia"><span class="gran" aria-hidden="true">📷</span><p>Arrastra una imagen aquí o usa los botones</p></div>
+      <img id="previa" alt="Vista previa del residuo" hidden>
+    </div>
+
+    <input type="file" id="foto-camara" accept="image/*" capture="environment" hidden>
+    <input type="file" id="foto-archivo" accept="image/*" hidden>
+    <div class="acciones">
+      <button class="boton" id="btn-camara" type="button">Tomar fotografía</button>
+      <button class="boton boton-borde" id="btn-subir" type="button">Subir imagen</button>
+      <button class="boton boton-borde" id="btn-cancelar" type="button" hidden>Quitar foto</button>
+    </div>
+
+    <div class="tarjeta demo">
+      <label for="demo"><strong>Modo demostración</strong></label>
+      <p>El modelo de reconocimiento aún no está conectado. Elige qué residuo simular, o deja “Automático”.</p>
+      <select id="demo"></select>
+    </div>
+
+    <button class="boton boton-grande" id="btn-analizar" type="button">Analizar residuo</button>
+    <p id="mensaje" class="mensaje" role="status"></p>
+
+    <ul class="consejos" aria-label="Consejos para una buena foto">
+      <li>💡 Buena iluminación</li><li>🎯 Un solo objeto</li><li>🧼 Sin reflejos</li>
+    </ul>
+  </div>
+
+  <div id="vista-proceso" class="panel-central centrado" hidden>
+    <div class="tarjeta proceso">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2>Procesando imagen</h2>
+      <p>Esto tomará solo unos segundos…</p>
+      <div class="progreso" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="barra"></span></div>
+      <button class="boton boton-borde boton-chico" id="btn-cancelar-proceso" type="button">Cancelar</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie"><div class="contenedor">
+  <p><a href="ayuda.html">Ayuda</a> · <a href="puntos.html">Puntos de reciclaje</a> · <a href="historial.html">Historial</a></p>
+  <p>Clasifika · Proyecto universitario UPC · 2026</p>
+</div></footer>
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puntos de reciclaje | Clasifika</title>
+  <meta name="description" content="Encuentra dónde llevar tus residuos aprovechables y peligrosos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <link rel="icon" type="image/svg+xml" href="iconos/favicon.svg">
+  <script src="js/menu.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-pagina="puntos">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor barra">
+    <a class="marca" href="index.html"><img src="iconos/favicon.svg" alt="" width="36" height="36">Clasifika</a>
+    <button class="menu-hamburguesa" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navegacion">☰</button>
+    <nav id="navegacion" aria-label="Navegación principal">
+      <ul class="menu"><li><a href="index.html">Inicio</a></li><li><a href="escanear.html">Escanear</a></li><li><a href="historial.html">Historial</a></li><li><a href="puntos.html" aria-current="page">Puntos</a></li><li><a href="ayuda.html">Ayuda</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<section class="contenedor pagina">
+  <h1>Puntos de reciclaje</h1>
+  <p>Encuentra dónde llevar tus residuos. <strong>Datos de ejemplo</strong> para el prototipo.</p>
+  <div class="puntos">
+    <div>
+      <input class="buscador ancho" type="search" id="p-buscar" placeholder="Buscar por nombre o zona" aria-label="Buscar punto">
+      <div class="filtros" id="p-filtros" role="group" aria-label="Filtrar por tipo de residuo"></div>
+      <div id="p-lista" class="lista-puntos"></div>
+      <p id="p-vacio" class="vacio" hidden>No hay puntos para ese filtro.</p>
+    </div>
+    <div class="mapa" id="mapa" role="group" aria-label="Mapa ilustrativo de puntos de reciclaje">
+      <span class="mapa-nota">Mapa ilustrativo</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie"><div class="contenedor">
+  <p><a href="ayuda.html">Ayuda</a> · <a href="puntos.html">Puntos de reciclaje</a> · <a href="historial.html">Historial</a></p>
+  <p>Clasifika · Proyecto universitario UPC · 2026</p>
+</div></footer>
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+</body>
+</html>
