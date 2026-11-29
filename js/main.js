@@ -1,3 +1,22 @@
+// main.js - Clasifika (menú + lógica de las pantallas)
+// Menú hamburguesa (solo se ve en celular). Abre y cierra el menú.
+const botonMenu = document.querySelector('.menu-hamburguesa');
+const navegacion = document.querySelector('#navegacion');
+
+if (botonMenu && navegacion) {
+  botonMenu.addEventListener('click', () => {
+    const abierto = navegacion.classList.toggle('activo');
+    botonMenu.setAttribute('aria-expanded', abierto);
+  });
+  // Al elegir una opción, el menú se cierra
+  navegacion.querySelectorAll('a').forEach((enlace) => {
+    enlace.addEventListener('click', () => {
+      navegacion.classList.remove('activo');
+      botonMenu.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
 // ==========================================================================
 // app.js - Lógica de Clasifika (prototipo sin servidor)
 // PASO 1: datos (categorías y catálogo)   PASO 2: historial en localStorage
@@ -9,19 +28,19 @@
   /* ---------- PASO 1. Datos ---------- */
   const CATEGORIAS = {
     organico:     { nombre: 'Orgánico',      icono: '🍃', clase: 'cat-organico',     tacho: 'Tacho verde (orgánicos)',
-                    desc: 'Restos de comida y cáscaras.', ejemplos: ['Cáscaras de fruta', 'Restos de verduras', 'Borra de café'],
+                    desc: 'Restos de comida y cáscaras.', dato: 'Separados, los orgánicos se pueden convertir en compost y no generan malos olores ni lixiviados en el relleno.', ejemplos: ['Cáscaras de fruta', 'Restos de verduras', 'Borra de café'],
                     pasos: [['Retira envases', 'Separa bolsas o empaques de los restos.'], ['Escurre', 'Quita el exceso de líquido.'], ['Deposita', 'Colócalo en el tacho de orgánicos.']] },
     reciclable:   { nombre: 'Reciclable',    icono: '✓',  clase: 'cat-reciclable',   tacho: 'Tacho de reciclaje',
-                    desc: 'Plástico, vidrio, papel y cartón limpios.', ejemplos: ['Botellas PET', 'Cartón limpio', 'Latas y frascos'],
+                    desc: 'Plástico, vidrio, papel y cartón limpios.', dato: 'Reciclar un material limpio evita extraer materia prima nueva y reduce los residuos que llegan al relleno.', ejemplos: ['Botellas PET', 'Cartón limpio', 'Latas y frascos'],
                     pasos: [['Límpialo', 'Enjuaga los restos de comida o líquido.'], ['Sepáralo', 'Retira tapas o etiquetas si puedes.'], ['Deposítalo', 'Colócalo en el tacho de reciclaje.']] },
     noreciclable: { nombre: 'No reciclable', icono: '✕',  clase: 'cat-noreciclable', tacho: 'Tacho negro (no aprovechables)',
-                    desc: 'Envolturas y residuos sin reciclaje posible.', ejemplos: ['Envolturas de snacks', 'Tecnopor', 'Papel higiénico'],
+                    desc: 'Envolturas y residuos sin reciclaje posible.', dato: 'Mezclarlos con reciclables los contamina; depositarlos solos en el tacho negro protege el material aprovechable.', ejemplos: ['Envolturas de snacks', 'Tecnopor', 'Papel higiénico'],
                     pasos: [['Revisa', 'Confirma que no tenga material reciclable pegado.'], ['Agrúpalo', 'Mételo en una bolsa cerrada.'], ['Deposítalo', 'Colócalo en el tacho negro.']] },
     peligroso:    { nombre: 'Peligroso',     icono: '⚠',  clase: 'cat-peligroso',    tacho: 'Punto de acopio especial',
-                    desc: 'Pilas, medicinas y residuos contaminados.', ejemplos: ['Pilas y baterías', 'Medicinas vencidas', 'Focos fluorescentes'],
+                    desc: 'Pilas, medicinas y residuos contaminados.', dato: 'Contienen sustancias que pueden contaminar el suelo y el agua si se botan con la basura común.', ejemplos: ['Pilas y baterías', 'Medicinas vencidas', 'Focos fluorescentes'],
                     pasos: [['No lo mezcles', 'Nunca lo botes con la basura común.'], ['Guárdalo aparte', 'Usa un recipiente cerrado y seco.'], ['Llévalo a un punto de acopio', 'Busca el más cercano en Puntos de reciclaje.']] },
     mixto:        { nombre: 'Mixto',         icono: '🔀',  clase: 'cat-mixto',        tacho: 'Separar antes de desechar',
-                    desc: 'Varios materiales o restos de comida.', ejemplos: ['Caja de pizza con grasa', 'Envases multicapa'],
+                    desc: 'Varios materiales o restos de comida.', dato: 'Un envase con restos de comida contamina el material reciclable; separar las partes evita perderlo todo.', ejemplos: ['Caja de pizza con grasa', 'Envases multicapa'],
                     pasos: [['Separa los materiales', 'Divide la parte limpia de la sucia.'], ['Clasifica cada parte', 'Cada material va a su tacho.'], ['Deposita', 'Lo que no se pueda separar va al tacho negro.']] }
   };
   const ORDEN = ['organico', 'reciclable', 'noreciclable', 'peligroso', 'mixto'];
@@ -108,6 +127,19 @@
     return d.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit' });
   }
 
+  // Revisa de forma sencilla si la foto sirve: tamaño mínimo y brillo (ni muy oscura ni muy clara)
+  function evaluarCalidad(img) {
+    if (Math.min(img.width, img.height) < 200) return 'La foto es muy pequeña. Acércate al residuo y toma otra foto.';
+    const l = document.createElement('canvas'); l.width = l.height = 32;
+    const c = l.getContext('2d'); c.drawImage(img, 0, 0, 32, 32);
+    const d = c.getImageData(0, 0, 32, 32).data; let suma = 0;
+    for (let i = 0; i < d.length; i += 4) suma += (d[i] + d[i + 1] + d[i + 2]) / 3;
+    const brillo = suma / (d.length / 4);
+    if (brillo < 40) return 'La foto está muy oscura. Busca más luz y toma otra foto.';
+    if (brillo > 225) return 'La foto tiene demasiado brillo o reflejos. Cambia el ángulo y toma otra foto.';
+    return '';
+  }
+
   // Reduce la foto a una miniatura para guardarla sin llenar el navegador
   function miniatura(archivo, devolver) {
     const lector = new FileReader();
@@ -115,10 +147,11 @@
       const img = new Image();
       img.onload = () => {
         const max = 360, k = Math.min(1, max / Math.max(img.width, img.height));
+        const calidad = evaluarCalidad(img);
         const lienzo = document.createElement('canvas');
         lienzo.width = Math.round(img.width * k); lienzo.height = Math.round(img.height * k);
         lienzo.getContext('2d').drawImage(img, 0, 0, lienzo.width, lienzo.height);
-        devolver(lienzo.toDataURL('image/jpeg', 0.7));
+        devolver(lienzo.toDataURL('image/jpeg', 0.7), calidad);
       };
       img.onerror = () => devolver('');
       img.src = lector.result;
@@ -140,7 +173,7 @@
     const pasos = e.pasos.map((p, i) => `<li><span class="numero">${i + 1}</span><div><strong>${esc(p[0])}</strong><span class="txt">${esc(p[1])}</span></div></li>`).join('');
     const botones = modo === 'detalle'
       ? `<button class="boton boton-peligro" id="btn-eliminar" type="button">Eliminar</button><a class="boton" href="escanear.html">Volver a escanear</a>`
-      : `<a class="boton boton-borde" id="btn-corregir" href="corregir.html">Corregir</a><button class="boton" id="btn-guardar" type="button"${e.guardado ? ' disabled' : ''}>${e.guardado ? 'Guardado' : 'Guardar'}</button><a class="boton boton-borde" id="btn-reescanear" href="escanear.html">Volver a escanear</a>`;
+      : `<a class="boton boton-borde" id="btn-corregir" href="corregir.html">Resultado incorrecto</a><button class="boton boton-borde" id="btn-confirmar" type="button"${e.confirmado ? ' disabled' : ''}>${e.confirmado ? '✓ Confirmado' : 'Resultado correcto'}</button><button class="boton" id="btn-guardar" type="button"${e.guardado ? ' disabled' : ''}>${e.guardado ? 'Guardado' : 'Guardar'}</button>`;
     return `<div class="resultado">
       <div class="foto-caja">${htmlFoto(e)}<div class="pie-foto">Residuo detectado<strong>${esc(e.nombre)}</strong></div></div>
       <div>
@@ -156,6 +189,7 @@
           </dl>
         </div>
         <div class="panel"><h2>¿Cómo desecharlo?</h2><ol class="pasos">${pasos}</ol></div>
+        <div class="panel dato-ambiental"><span class="icono" aria-hidden="true">🌎</span><div><h2>Dato ambiental</h2><p>${esc(CATEGORIAS[e.categoria].dato)}</p></div></div>
         <div class="acciones">${botones}</div>
       </div>
     </div>`;
@@ -181,42 +215,24 @@
 
   // 02 Escanear + 03 Procesando
   function pantallaEscanear() {
-    let foto = '', temporizador = null, seleccion = 0;
+    let foto = '', tieneFoto = false, temporizador = null;
     const previa = $('#previa'), vacia = $('#previa-vacia'), msg = $('#mensaje'), zona = $('#zona');
     const demo = $('#demo');
     demo.innerHTML = '<option value="">Automático (aleatorio)</option>' + CATALOGO.map((x) => `<option value="${x.id}">${x.icono} ${esc(x.nombre)}</option>`).join('');
 
     function mostrar(archivo) {
-      if (!archivo) return;
-      quitar();
-      if (!archivo.type.startsWith('image/')) {
-        msg.textContent = 'El archivo debe ser una imagen.';
-        return;
-      }
-
-      const seleccionActual = seleccion;
-      $('#btn-analizar').disabled = true;
-      $('#btn-cancelar').hidden = false;
-      miniatura(archivo, (url) => {
-        if (seleccionActual !== seleccion) return;
-        $('#btn-analizar').disabled = false;
-        if (!url) {
-          quitar();
-          msg.textContent = 'No se pudo abrir la imagen. Toma otra foto o sube otra imagen.';
-          return;
-        }
-
-        foto = url;
-        previa.src = url;
-        previa.hidden = false;
-        vacia.hidden = true;
+      if (!archivo || !archivo.type.startsWith('image/')) { msg.textContent = 'El archivo debe ser una imagen.'; return; }
+      msg.textContent = '';
+      miniatura(archivo, (url, problema) => {
+        if (problema) { quitar(); msg.textContent = problema; return; }
+        foto = url; tieneFoto = true;
+        if (url) { previa.src = url; previa.hidden = false; vacia.hidden = true; }
+        $('#btn-cancelar').hidden = false;
       });
     }
     function quitar() {
-      seleccion += 1;
-      foto = ''; previa.hidden = true; previa.removeAttribute('src');
+      foto = ''; tieneFoto = false; previa.hidden = true; previa.removeAttribute('src');
       vacia.hidden = false; $('#btn-cancelar').hidden = true;
-      $('#btn-analizar').disabled = false;
       $('#foto-camara').value = ''; $('#foto-archivo').value = ''; msg.textContent = '';
     }
     $('#btn-camara').addEventListener('click', () => $('#foto-camara').click());
@@ -229,7 +245,7 @@
     zona.addEventListener('drop', (ev) => mostrar(ev.dataTransfer.files[0]));
 
     $('#btn-analizar').addEventListener('click', () => {
-      if (!foto && !demo.value) { msg.textContent ||= 'Toma o sube una foto, o elige un residuo de demostración.'; return; }
+      if (!tieneFoto && !demo.value) { msg.textContent = 'Toma o sube una foto, o elige un residuo de demostración.'; return; }
       msg.textContent = '';
       $('#vista-captura').hidden = true; $('#vista-proceso').hidden = false;
       const barra = $('#barra'), caja = $('.progreso'); let p = 0;
@@ -254,6 +270,12 @@
     const cont = $('#contenido-resultado'); const e = leer(sessionStorage, SS_ACTUAL);
     if (!e) { cont.innerHTML = '<p class="vacio">No hay ningún escaneo reciente. <a href="escanear.html">Escanear un residuo</a></p>'; return; }
     cont.innerHTML = htmlResultado(e, 'resultado');
+    const c = $('#btn-confirmar');
+    c.addEventListener('click', () => {
+      e.confirmado = true; escribir(sessionStorage, SS_ACTUAL, e);
+      if (e.guardado) { const l = historial(); const i = l.findIndex((x) => x.id === e.id); if (i >= 0) { l[i] = e; escribir(localStorage, LS_HIST, l); } }
+      c.disabled = true; c.textContent = '✓ Confirmado'; aviso('Gracias, registramos que el resultado es correcto');
+    });
     const g = $('#btn-guardar');
     g.addEventListener('click', () => {
       const lista = historial(); const i = lista.findIndex((x) => x.id === e.id);
