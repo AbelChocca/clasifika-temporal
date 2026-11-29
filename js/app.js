@@ -140,7 +140,7 @@
     const pasos = e.pasos.map((p, i) => `<li><span class="numero">${i + 1}</span><div><strong>${esc(p[0])}</strong><span class="txt">${esc(p[1])}</span></div></li>`).join('');
     const botones = modo === 'detalle'
       ? `<button class="boton boton-peligro" id="btn-eliminar" type="button">Eliminar</button><a class="boton" href="escanear.html">Volver a escanear</a>`
-      : `<a class="boton boton-borde" id="btn-corregir" href="corregir.html">Corregir</a><button class="boton" id="btn-guardar" type="button"${e.guardado ? ' disabled' : ''}>${e.guardado ? 'Guardado' : 'Guardar'}</button>`;
+      : `<a class="boton boton-borde" id="btn-corregir" href="corregir.html">Corregir</a><button class="boton" id="btn-guardar" type="button"${e.guardado ? ' disabled' : ''}>${e.guardado ? 'Guardado' : 'Guardar'}</button><a class="boton boton-borde" id="btn-reescanear" href="escanear.html">Volver a escanear</a>`;
     return `<div class="resultado">
       <div class="foto-caja">${htmlFoto(e)}<div class="pie-foto">Residuo detectado<strong>${esc(e.nombre)}</strong></div></div>
       <div>
@@ -181,23 +181,42 @@
 
   // 02 Escanear + 03 Procesando
   function pantallaEscanear() {
-    let foto = '', tieneFoto = false, temporizador = null;
+    let foto = '', temporizador = null, seleccion = 0;
     const previa = $('#previa'), vacia = $('#previa-vacia'), msg = $('#mensaje'), zona = $('#zona');
     const demo = $('#demo');
     demo.innerHTML = '<option value="">Automático (aleatorio)</option>' + CATALOGO.map((x) => `<option value="${x.id}">${x.icono} ${esc(x.nombre)}</option>`).join('');
 
     function mostrar(archivo) {
-      if (!archivo || !archivo.type.startsWith('image/')) { msg.textContent = 'El archivo debe ser una imagen.'; return; }
-      msg.textContent = '';
+      if (!archivo) return;
+      quitar();
+      if (!archivo.type.startsWith('image/')) {
+        msg.textContent = 'El archivo debe ser una imagen.';
+        return;
+      }
+
+      const seleccionActual = seleccion;
+      $('#btn-analizar').disabled = true;
+      $('#btn-cancelar').hidden = false;
       miniatura(archivo, (url) => {
-        foto = url; tieneFoto = true;
-        if (url) { previa.src = url; previa.hidden = false; vacia.hidden = true; }
-        $('#btn-cancelar').hidden = false;
+        if (seleccionActual !== seleccion) return;
+        $('#btn-analizar').disabled = false;
+        if (!url) {
+          quitar();
+          msg.textContent = 'No se pudo abrir la imagen. Toma otra foto o sube otra imagen.';
+          return;
+        }
+
+        foto = url;
+        previa.src = url;
+        previa.hidden = false;
+        vacia.hidden = true;
       });
     }
     function quitar() {
-      foto = ''; tieneFoto = false; previa.hidden = true; previa.removeAttribute('src');
+      seleccion += 1;
+      foto = ''; previa.hidden = true; previa.removeAttribute('src');
       vacia.hidden = false; $('#btn-cancelar').hidden = true;
+      $('#btn-analizar').disabled = false;
       $('#foto-camara').value = ''; $('#foto-archivo').value = ''; msg.textContent = '';
     }
     $('#btn-camara').addEventListener('click', () => $('#foto-camara').click());
@@ -210,7 +229,7 @@
     zona.addEventListener('drop', (ev) => mostrar(ev.dataTransfer.files[0]));
 
     $('#btn-analizar').addEventListener('click', () => {
-      if (!tieneFoto && !demo.value) { msg.textContent = 'Toma o sube una foto, o elige un residuo de demostración.'; return; }
+      if (!foto && !demo.value) { msg.textContent ||= 'Toma o sube una foto, o elige un residuo de demostración.'; return; }
       msg.textContent = '';
       $('#vista-captura').hidden = true; $('#vista-proceso').hidden = false;
       const barra = $('#barra'), caja = $('.progreso'); let p = 0;
