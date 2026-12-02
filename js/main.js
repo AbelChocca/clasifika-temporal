@@ -48,6 +48,14 @@ if (botonMenu && navegacion) {
   const CATALOGO = [
     { id: 'botella', nombre: 'Botella de plástico', material: 'Plástico PET', categoria: 'reciclable', icono: '🍶', tacho: 'Tacho de plásticos',
       pasos: [['Límpiala', 'Enjuaga los restos de líquido.'], ['Aplástala', 'Reduce su volumen y ponle la tapa.'], ['Deposítala', 'Colócala en el tacho de plásticos.']] },
+    { id: 'envase-con-restos', nombre: 'Envase de plástico con restos de comida', material: 'Plástico rígido', categoria: 'reciclable', icono: '🥣',
+      tacho: 'Tacho de plásticos, solo limpio y seco',
+      avisoPreparacion: 'Mantén el envase separado de los reciclables mientras tenga restos de comida.',
+      pasos: [
+        ['Retira los restos de comida', 'Sepáralos del envase. Colócalos con los orgánicos si tu municipio los recoge.'],
+        ['Enjuaga y deja secar', 'Quita los restos adheridos y deja escurrir el envase hasta que esté seco.'],
+        ['Revisa antes de depositarlo', 'Si quedó limpio y seco y tu programa acepta ese plástico, ponlo con los plásticos reciclables. Si sigue sucio o tu programa no lo acepta, deséchalo con los residuos no aprovechables.']
+      ] },
     { id: 'carton', nombre: 'Caja de cartón', material: 'Cartón', categoria: 'reciclable', icono: '📦', tacho: 'Tacho de papel y cartón',
       pasos: [['Quita cintas y grapas', 'Deja solo el cartón.'], ['Aplánala', 'Desármala para ahorrar espacio.'], ['Deposítala', 'Colócala en el tacho de papel y cartón.']] },
     { id: 'lata', nombre: 'Lata de conserva', material: 'Metal', categoria: 'reciclable', icono: '🥫', tacho: 'Tacho de metales',
@@ -58,7 +66,12 @@ if (botonMenu && navegacion) {
     { id: 'pila', nombre: 'Pila usada', material: 'Metales pesados', categoria: 'peligroso', icono: '🔋', tacho: 'Punto de acopio de pilas', especial: true },
     { id: 'medicina', nombre: 'Medicina vencida', material: 'Residuo farmacéutico', categoria: 'peligroso', icono: '💊', tacho: 'Punto de acopio especial', especial: true },
     { id: 'pizza', nombre: 'Caja de pizza con grasa', material: 'Cartón + restos de comida', categoria: 'mixto', icono: '🍕', tacho: 'Separar antes de desechar', especial: true,
-      pasos: [['Separa la tapa limpia', 'La parte sin grasa se recicla como cartón.'], ['Rompe la parte sucia', 'La base con grasa va al tacho de orgánicos o negro.'], ['Deposita cada parte', 'Cada material en su tacho.']] },
+      avisoPreparacion: 'Separa el cartón con grasa para evitar que ensucie el cartón limpio.',
+      pasos: [
+        ['Retira los restos de pizza', 'Sepáralos del cartón. Colócalos con los orgánicos si tu municipio los recoge.'],
+        ['Separa el cartón limpio y seco', 'Coloca las partes sin grasa con el papel y cartón reciclables.'],
+        ['Desecha aparte el cartón con grasa', 'Colócalo con los residuos no aprovechables, salvo que tu programa de orgánicos acepte cartón grasoso.']
+      ] },
     { id: 'tetrapak', nombre: 'Envase multicapa', material: 'Cartón, plástico y aluminio', categoria: 'mixto', icono: '🧃', tacho: 'Separar antes de desechar', especial: true }
   ];
 
@@ -168,9 +181,15 @@ if (botonMenu && navegacion) {
 
   // Pantalla de resultado, usada por Resultado (04/05) y Detalle (08)
   function htmlResultado(e, modo) {
+    // Los escaneos anteriores conservan el nombre y la categoría de la muestra.
+    const muestra = e.corregido ? null : CATALOGO.find((item) =>
+      item.avisoPreparacion && item.nombre === e.nombre && item.categoria === e.categoria
+    );
+    const avisoPreparacion = muestra
+      ? `<div class="alerta ambar"><p>${esc(muestra.avisoPreparacion)}</p></div>` : '';
     const alerta = e.especial
       ? `<div class="alerta ${e.categoria === 'mixto' ? 'ambar' : ''}" role="alert"><span class="icono" aria-hidden="true">⚠</span><div><strong>Residuo ${e.categoria === 'mixto' ? 'mixto' : 'peligroso'}</strong><p>Requiere tratamiento especial. Sigue los pasos con cuidado.</p></div></div>` : '';
-    const pasos = e.pasos.map((p, i) => `<li><span class="numero">${i + 1}</span><div><strong>${esc(p[0])}</strong><span class="txt">${esc(p[1])}</span></div></li>`).join('');
+    const pasos = (muestra?.pasos || e.pasos).map((p, i) => `<li><span class="numero">${i + 1}</span><div><strong>${esc(p[0])}</strong><span class="txt">${esc(p[1])}</span></div></li>`).join('');
     const botones = modo === 'detalle'
       ? `<button class="boton boton-peligro" id="btn-eliminar" type="button">Eliminar</button><a class="boton" href="escanear.html">Volver a escanear</a>`
       : `<a class="boton boton-borde" id="btn-corregir" href="corregir.html">Resultado incorrecto</a><button class="boton boton-borde" id="btn-confirmar" type="button"${e.confirmado ? ' disabled' : ''}>${e.confirmado ? '✓ Confirmado' : 'Resultado correcto'}</button><button class="boton" id="btn-guardar" type="button"${e.guardado ? ' disabled' : ''}>${e.guardado ? 'Guardado' : 'Guardar'}</button>`;
@@ -188,7 +207,7 @@ if (botonMenu && navegacion) {
             ${modo === 'detalle' ? `<div><dt>Fecha</dt><dd>${etiquetaFecha(e.ts)}</dd></div>` : ''}
           </dl>
         </div>
-        <div class="panel"><h2>¿Cómo desecharlo?</h2><ol class="pasos">${pasos}</ol></div>
+        <div class="panel"><h2>${muestra ? 'Antes de desecharlo' : '¿Cómo desecharlo?'}</h2>${avisoPreparacion}<ol class="pasos">${pasos}</ol></div>
         <div class="panel dato-ambiental"><span class="icono" aria-hidden="true">🌎</span><div><h2>Dato ambiental</h2><p>${esc(CATEGORIAS[e.categoria].dato)}</p></div></div>
         <div class="acciones">${botones}</div>
       </div>
