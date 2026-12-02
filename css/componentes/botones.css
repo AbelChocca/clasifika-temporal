@@ -1,0 +1,15 @@
+.boton { display: inline-block; padding: .85rem 1.4rem; background: var(--verde); color: var(--verde-oscuro); border: 0; border-radius: .6rem; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.boton:hover { filter: brightness(1.1); }
+.boton-borde { background: transparent; color: var(--texto); border: 1px solid var(--texto-suave); }
+.boton-chico { padding: .35rem .9rem; font-size: .9rem; }
+
+.boton-grande { width: 100%; padding: 1rem; font-size: 1.05rem; margin-top: 1rem; }
+.boton[disabled] { opacity: .5; cursor: not-allowed; }
+.boton-peligro { background: transparent; color: var(--rojo); border: 1px solid var(--rojo); }
+.acciones { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1rem 0; }
+
+@media (max-width: 600px) {
+  .boton { width: 100%; text-align: center; }
+  .boton-chico { width: auto; }
+  .acciones .boton { flex: 1 1 100%; }
+}

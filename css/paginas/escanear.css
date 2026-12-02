@@ -1,0 +1,24 @@
+.panel-central { max-width: 640px; margin: 0 auto; }
+.panel-central[hidden] { display: none; }
+.dropzone { border: 2px dashed var(--verde); border-radius: 1rem; min-height: 280px; display: grid; place-items: center; text-align: center; padding: 1rem; background: var(--superficie); transition: background .2s; overflow: hidden; }
+.dropzone.arrastrando { background: #1f3326; }
+.dropzone img { max-height: 340px; width: auto; border-radius: .6rem; }
+.dropzone .gran { font-size: 3rem; }
+.demo { margin-top: 1rem; }
+.demo p { margin-bottom: .6rem; font-size: .9rem; }
+
+.mensaje { min-height: 1.5rem; margin-top: .6rem; color: var(--rojo); font-weight: 700; }
+.consejos { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+.consejos li { background: var(--superficie); border: 1px solid var(--borde); border-radius: 2rem; padding: .3rem .9rem; font-size: .85rem; color: var(--texto-suave); }
+
+/* Procesando */
+.proceso { padding: 2.5rem 1.5rem; margin-top: 3rem; }
+.spinner { width: 56px; height: 56px; margin: 0 auto 1.2rem; border: 5px solid var(--borde); border-top-color: var(--verde); border-radius: 50%; animation: giro 1s linear infinite; }
+@keyframes giro { to { transform: rotate(360deg); } }
+.progreso { height: 8px; background: var(--borde); border-radius: 8px; overflow: hidden; margin: 1rem 0 1.4rem; }
+.progreso span { display: block; height: 100%; width: 0; background: var(--verde); transition: width .15s linear; }
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 3s; }
+  .progreso span { transition: none; }
+}

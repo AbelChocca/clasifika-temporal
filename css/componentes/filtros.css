@@ -1,0 +1,10 @@
+.buscador { max-width: 280px; }
+.buscador.ancho { max-width: none; }
+.filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.chip { background: var(--superficie); color: var(--texto); border: 1px solid var(--borde); border-radius: 2rem; padding: .35rem .9rem; font: inherit; font-size: .88rem; cursor: pointer; }
+.chip:hover { border-color: var(--verde); }
+.chip[aria-pressed="true"] { background: var(--verde); color: var(--verde-oscuro); border-color: var(--verde); font-weight: 700; }
+
+@media (max-width: 600px) {
+  .buscador { max-width: none; width: 100%; }
+}

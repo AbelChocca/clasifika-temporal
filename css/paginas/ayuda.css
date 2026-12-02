@@ -1,0 +1,8 @@
+.faq { display: grid; gap: .6rem; }
+.faq details { background: var(--superficie); border: 1px solid var(--borde); border-radius: .7rem; padding: .9rem 1.1rem; }
+.faq summary { cursor: pointer; font-weight: 700; }
+.faq details[open] summary { color: var(--verde); margin-bottom: .5rem; }
+.faq p { margin: 0; }
+.guia-ej { margin: .5rem 0 0; padding-left: 1.1rem; color: var(--texto-suave); font-size: .9rem; }
+
+summary:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }

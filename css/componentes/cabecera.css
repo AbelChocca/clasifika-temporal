@@ -1,0 +1,17 @@
+.cabecera { background: var(--fondo); border-bottom: 1px solid var(--borde); position: sticky; top: 0; z-index: 100; }
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 0; }
+.marca { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--texto); font-size: 1.3rem; font-weight: 700; }
+.menu { display: flex; gap: .3rem; list-style: none; margin: 0; padding: 0; }
+.menu a { display: block; padding: .6rem .9rem; color: var(--texto); text-decoration: none; border-radius: .5rem; }
+.menu a:hover { background: var(--superficie); color: var(--verde); }
+
+.menu-hamburguesa { display: none; background: none; border: 1px solid var(--borde); border-radius: .5rem; color: var(--texto); font-size: 1.6rem; line-height: 1; padding: .3rem .7rem; cursor: pointer; }
+
+@media (max-width: 768px) {
+  .menu-hamburguesa { display: block; }
+  .cabecera nav { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--fondo); border-bottom: 1px solid var(--borde); padding: .5rem 4%; }
+  .cabecera nav.activo { display: block; }
+  .menu { flex-direction: column; }
+}
+
+.menu a[aria-current="page"] { color: var(--verde); background: var(--superficie); }

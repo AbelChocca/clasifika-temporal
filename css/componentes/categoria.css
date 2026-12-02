@@ -1,0 +1,6 @@
+.categoria { display: inline-block; padding: .25rem .8rem; border-radius: 2rem; font-size: .85rem; font-weight: 700; }
+.cat-organico, .cat-reciclable { background: var(--verde); color: var(--verde-oscuro); }
+.cat-noreciclable { background: var(--negro); color: #fff; border: 1px solid #fff; }
+.cat-peligroso { background: var(--rojo); color: #2b0a0a; }
+
+.cat-mixto { background: var(--ambar); color: #2b2008; }

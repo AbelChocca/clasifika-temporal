@@ -1,0 +1,25 @@
+.panel { background: var(--superficie); border: 1px solid var(--borde); border-radius: 1rem; padding: 1.3rem; margin-bottom: 1rem; }
+.panel-titulo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.panel-titulo h1, .panel-titulo h2 { margin: 0; }
+.panel-titulo h1 { font-size: 1.7rem; }
+.datos { margin: 0; display: grid; gap: .1rem; }
+.datos div { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-top: 1px solid var(--borde); }
+.datos dt { color: var(--texto-suave); }
+.datos dd { margin: 0; font-weight: 700; text-align: right; }
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.pasos li { display: flex; gap: .9rem; align-items: flex-start; background: var(--fondo); border: 1px solid var(--borde); border-radius: .7rem; padding: .8rem 1rem; }
+.pasos .numero { margin: 0; flex: none; }
+.pasos strong { display: block; }
+.pasos span.txt { color: var(--texto-suave); font-size: .92rem; }
+.alerta { display: flex; gap: .9rem; align-items: center; border: 2px solid var(--rojo); background: #2c1b1b; border-radius: .8rem; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+.alerta .icono { font-size: 1.8rem; }
+.alerta strong { display: block; color: var(--rojo); }
+.alerta p { margin: 0; }
+.alerta.ambar { border-color: var(--ambar); background: #2b2616; }
+.alerta.ambar strong { color: var(--ambar); }
+.aviso-corregido { color: var(--ambar); font-size: .85rem; font-weight: 700; margin: 0 0 .6rem; }
+
+.dato-ambiental { display: flex; gap: .8rem; align-items: flex-start; }
+.dato-ambiental .icono { font-size: 1.6rem; line-height: 1.2; }
+.dato-ambiental p { margin: 0; }
+.dato-ambiental h2 { font-size: 1.1rem; margin-bottom: .3rem; }

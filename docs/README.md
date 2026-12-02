@@ -5,15 +5,17 @@ Proyecto del curso HCI for UX Design (UPC, ciclo 2026-20) · Grupo 03.
 
 ## Cómo ejecutarlo
 - En línea: abre la URL de GitHub Pages indicada en el informe (Capítulo V, sección 5.6).
-- Local: abre la carpeta en Visual Studio Code y ejecuta `pages/index.html` con la extensión Live Server (o abre `index.html` de la raíz).
+- Local: sirve la carpeta desde la raíz con Live Server o `python3 -m http.server 8000` y abre `http://localhost:8000/`. Los módulos JavaScript se cargan a través del servidor.
 
 ## Estructura
 | Carpeta / archivo | Contenido |
 |---|---|
 | `index.html` | Redirige a `pages/index.html` (necesario para GitHub Pages) |
 | `pages/` | Páginas HTML: index, escanear, resultado, corregir, historial, detalle, puntos y ayuda |
-| `css/styles.css` | Estilos (variables de color de la guía de estilos al inicio) |
-| `js/main.js` | Menú móvil, datos de ejemplo y la lógica de cada pantalla |
+| `css/base.css` | Variables de color, tipografía y layout común |
+| `css/componentes/`, `css/paginas/` | Estilos reutilizables y estilos propios de cada pantalla |
+| `js/paginas/`, `js/componentes/` | Módulo de entrada de cada pantalla y comportamiento de los componentes reutilizables |
+| `js/datos/`, `js/compartido/` | Catálogos de demostración, almacenamiento, arranque y utilidades |
 | `assets/images/` | Imágenes de la solución |
 | `assets/icons/` | Íconos |
 | `docs/` | Documentación |

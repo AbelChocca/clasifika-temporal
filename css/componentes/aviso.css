@@ -1,0 +1,6 @@
+.aviso { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 200%); opacity: 0; pointer-events: none; background: var(--verde); color: var(--verde-oscuro); font-weight: 700; padding: .8rem 1.4rem; border-radius: 2rem; transition: transform .3s; z-index: 300; }
+.aviso.visible { transform: translate(-50%, 0); opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aviso { transition: none; }
+}

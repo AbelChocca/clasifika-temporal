@@ -1,0 +1,10 @@
+.opciones { display: grid; gap: .7rem; margin: 1rem 0; }
+.opcion { display: flex; align-items: center; gap: .9rem; background: var(--superficie); border: 2px solid var(--borde); border-radius: .8rem; padding: .9rem 1rem; cursor: pointer; }
+.opcion:hover { border-color: var(--texto-suave); }
+.opcion.seleccionada { border-color: var(--verde); background: #1f3326; }
+.opcion input { accent-color: var(--verde); width: 1.2rem; height: 1.2rem; }
+.opcion small { display: block; color: var(--texto-suave); }
+.campo { display: block; margin-top: 1rem; font-weight: 700; }
+.campo input, .campo textarea { margin-top: .4rem; font-weight: 400; }
+
+.opcion:focus-within { outline: 3px solid var(--verde); outline-offset: 2px; }

@@ -1,0 +1,2 @@
+select, input[type="text"], input[type="search"], textarea { width: 100%; padding: .7rem .9rem; background: var(--fondo); color: var(--texto); border: 1px solid var(--borde); border-radius: .6rem; font: inherit; }
+select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }

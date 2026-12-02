@@ -1,0 +1,9 @@
+.encabezado-pagina { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
+
+.tabla-caja { overflow-x: auto; border: 1px solid var(--borde); border-radius: .8rem; }
+.tabla { width: 100%; border-collapse: collapse; min-width: 640px; }
+.tabla th, .tabla td { padding: .8rem 1rem; text-align: left; border-bottom: 1px solid var(--borde); }
+.tabla th { color: var(--texto-suave); font-size: .85rem; background: var(--superficie); }
+.tabla tr:last-child td { border-bottom: 0; }
+.tabla tbody tr:hover { background: #232426; }
+.mini { width: 44px; height: 44px; border-radius: .5rem; object-fit: cover; background: var(--fondo); display: grid; place-items: center; font-size: 1.4rem; }

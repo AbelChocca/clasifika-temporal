@@ -1,0 +1,10 @@
+.resultado { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1.5rem; align-items: start; }
+.foto-caja { background: var(--superficie); border: 1px solid var(--borde); border-radius: 1rem; padding: 1rem; }
+.foto-caja img, .foto-vacia { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .6rem; background: var(--fondo); }
+.foto-vacia { display: grid; place-items: center; font-size: 4rem; }
+.foto-caja .pie-foto { margin-top: .8rem; font-size: .85rem; color: var(--texto-suave); }
+.foto-caja .pie-foto strong { display: block; color: var(--texto); font-size: 1.1rem; }
+
+@media (max-width: 900px) {
+  .resultado { grid-template-columns: 1fr; }
+}

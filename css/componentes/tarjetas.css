@@ -1,0 +1,21 @@
+.tarjetas { display: grid; gap: 1rem; }
+.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cuatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: .8rem; padding: 1.4rem; }
+.tarjeta p { margin-bottom: .8rem; font-size: .95rem; }
+.numero { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--verde); color: var(--verde-oscuro); font-weight: 700; margin-bottom: .8rem; }
+
+@media (max-width: 900px) {
+  .tres { grid-template-columns: 1fr; }
+  .cuatro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .cuatro { grid-template-columns: 1fr; }
+}
+
+.cta { margin-top: 3rem; text-align: center; background: var(--superficie); border: 1px solid var(--borde); border-radius: 1rem; padding: 2.2rem 1.2rem; }
+.cta p { margin-bottom: 1.2rem; }
+
+.tarjetas + .centrado { margin-top: 1.5rem; }
